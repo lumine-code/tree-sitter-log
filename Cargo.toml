@@ -1,10 +1,10 @@
 [package]
 name = "tree-sitter-log"
-description = "log grammar for the tree-sitter parsing library"
-version = "0.0.1"
+description = "Parses log files with Tree-sitter."
+version = "1.0.0"
 keywords = ["incremental", "parsing", "log"]
 categories = ["parsing", "text-editors"]
-repository = "https://github.com/Tudyx/tree-sitter-log"
+repository = "https://github.com/lumine-code/tree-sitter-log"
 edition = "2018"
 license = "MIT"
 
@@ -14,6 +14,9 @@ include = [
   "grammar.js",
   "queries/*",
   "src/*",
+  "tree-sitter.json",
+  "LICENSE",
+  "THIRD_PARTY_NOTICES",
 ]
 
 [lib]

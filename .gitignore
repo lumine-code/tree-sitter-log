@@ -2,4 +2,5 @@ target/
 /build
 /node_modules
 /Cargo.lock
-/package-lock.json
+/tree-sitter-log.wasm
+/.cache/
