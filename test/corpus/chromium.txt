@@ -1,0 +1,141 @@
+================================================================================
+Chromium legacy and current source locations
+================================================================================
+[0620/092918.288:ERROR:sample.cc(42)] failed
+[0620/092918.288:FATAL:sample.cc(43)] failed
+[0620/092918.288:FATAL:base/sample.cc:44] failed
+[0620/092918.288:ERROR:C:\src\sample.cc:45] failed
+--------------------------------------------------------------------------------
+
+(log_file
+  (chromium_header
+    timestamp: (chromium_timestamp)
+    level: (error)
+    file: (chromium_file)
+    line: (chromium_line))
+  (word)
+  (chromium_header
+    timestamp: (chromium_timestamp)
+    level: (error)
+    file: (chromium_file)
+    line: (chromium_line))
+  (word)
+  (chromium_header
+    timestamp: (chromium_timestamp)
+    level: (error)
+    file: (chromium_file)
+    line: (chromium_line))
+  (word)
+  (chromium_header
+    timestamp: (chromium_timestamp)
+    level: (error)
+    file: (chromium_file)
+    line: (chromium_line))
+  (word))
+
+================================================================================
+Chromium process and thread IDs, microseconds and levels
+================================================================================
+[1234:5678:0620/092918.288:ERROR:sample.cc(42)] failed
+[7:0620/092918.288123:WARNING:sample.cc:43] warning
+[7:8:0620/092918.288123:INFO:sample.cc:44] started
+  [7:8:0620/092918.288123:VERBOSE12:sample.cc(45)] started
+[browser:7:8:0620/092918.288123:123456:VERBOSE1:base/sample.cc:46] started
+--------------------------------------------------------------------------------
+
+(log_file
+  (chromium_header
+    (chromium_id)
+    (chromium_id)
+    timestamp: (chromium_timestamp)
+    level: (error)
+    file: (chromium_file)
+    line: (chromium_line))
+  (word)
+  (chromium_header
+    (chromium_id)
+    timestamp: (chromium_timestamp)
+    level: (warn)
+    file: (chromium_file)
+    line: (chromium_line))
+  (word)
+  (chromium_header
+    (chromium_id)
+    (chromium_id)
+    timestamp: (chromium_timestamp)
+    level: (info)
+    file: (chromium_file)
+    line: (chromium_line))
+  (word)
+  (chromium_header
+    (chromium_id)
+    (chromium_id)
+    timestamp: (chromium_timestamp)
+    level: (trace)
+    file: (chromium_file)
+    line: (chromium_line))
+  (word)
+  (chromium_header
+    prefix: (chromium_prefix)
+    (chromium_id)
+    (chromium_id)
+    timestamp: (chromium_timestamp)
+    tick_count: (chromium_tick_count)
+    level: (trace)
+    file: (chromium_file)
+    line: (chromium_line))
+  (word))
+
+================================================================================
+Generic brackets and malformed Chromium lookalikes
+================================================================================
+[ERROR] failed
+[ERROR:sample.cc:42] failed
+[0620/092918.288] started
+[0620/092918.288:UNKNOWN:sample.cc(42)] started
+[0620/092918.288:ERROR:sample.cc(42) failed
+[0620/092918.288:ERROR:sample.cc:missing] failed
+"[0620/092918.288:ERROR:sample.cc(42)]"
+header example: [0620/092918.288:ERROR:sample.cc(42)]
+[0620/092918.288:INFO:sample.cc:43] started
+--------------------------------------------------------------------------------
+
+(log_file
+  (log_level
+    (error))
+  (word)
+  (log_level
+    (error))
+  (word)
+  (number)
+  (word)
+  (number)
+  (word)
+  (number)
+  (word)
+  (word)
+  (number)
+  (word)
+  (number)
+  (word)
+  (word)
+  (number)
+  (word)
+  (number)
+  (word)
+  (word)
+  (word)
+  (word)
+  (string_literal)
+  (word)
+  (word)
+  (number)
+  (word)
+  (word)
+  (number)
+  (chromium_header
+    timestamp: (chromium_timestamp)
+    level: (info)
+    file: (chromium_file)
+    line: (chromium_line))
+  (word))

@@ -8,3 +8,9 @@
 (string_literal) @string
 (number) @constant.numeric
 (constant) @constant.builtin
+(chromium_prefix) @keyword
+(chromium_timestamp) @constant
+(chromium_id) @constant.numeric
+(chromium_tick_count) @constant.numeric
+(chromium_file) @string
+(chromium_line) @constant.numeric

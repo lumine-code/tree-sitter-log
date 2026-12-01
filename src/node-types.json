@@ -1,5 +1,108 @@
 [
   {
+    "type": "chromium_header",
+    "named": true,
+    "fields": {
+      "file": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "chromium_file",
+            "named": true
+          }
+        ]
+      },
+      "level": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "error",
+            "named": true
+          },
+          {
+            "type": "info",
+            "named": true
+          },
+          {
+            "type": "trace",
+            "named": true
+          },
+          {
+            "type": "warn",
+            "named": true
+          }
+        ]
+      },
+      "line": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "chromium_line",
+            "named": true
+          }
+        ]
+      },
+      "prefix": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "chromium_prefix",
+            "named": true
+          }
+        ]
+      },
+      "tick_count": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "chromium_tick_count",
+            "named": true
+          }
+        ]
+      },
+      "timestamp": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "chromium_timestamp",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "chromium_id",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "chromium_id",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "chromium_line",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "chromium_tick_count",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "constant",
     "named": true,
     "fields": {}
@@ -41,11 +144,16 @@
   {
     "type": "log_file",
     "named": true,
+    "root": true,
     "fields": {},
     "children": {
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "chromium_header",
+          "named": true
+        },
         {
           "type": "constant",
           "named": true
@@ -380,6 +488,18 @@
   {
     "type": "]",
     "named": false
+  },
+  {
+    "type": "chromium_file",
+    "named": true
+  },
+  {
+    "type": "chromium_prefix",
+    "named": true
+  },
+  {
+    "type": "chromium_timestamp",
+    "named": true
   },
   {
     "type": "debug:",

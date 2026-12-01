@@ -26,9 +26,12 @@ module.exports = grammar({
   name: 'log',
   // word: $ => $.word,
 
+  externals: $ => [$._chromium_open],
+
   rules: {
     log_file: $ => repeat(
       choice(
+        $.chromium_header,
         $.log_level,
         $.date,
         $.string_literal,
@@ -38,6 +41,37 @@ module.exports = grammar({
         $.word,
       ),
     ),
+
+    // The scanner validates the whole bracketed record before this rule can start.
+    // Keep its lookahead in sync with the fields below.
+    chromium_header: $ => seq(
+      alias($._chromium_open, '['),
+      optional(seq(field('prefix', $.chromium_prefix), $._chromium_colon)),
+      optional(seq($.chromium_id, $._chromium_colon, optional(seq($.chromium_id, $._chromium_colon)))),
+      field('timestamp', $.chromium_timestamp),
+      $._chromium_colon,
+      optional(seq(field('tick_count', $.chromium_tick_count), $._chromium_colon)),
+      field('level', choice(
+        alias(token.immediate(/VERBOSE[0-9]+/), $.trace),
+        alias(token.immediate('INFO'), $.info),
+        alias(token.immediate('WARNING'), $.warn),
+        alias(token.immediate(choice('ERROR', 'FATAL')), $.error),
+      )),
+      $._chromium_colon,
+      field('file', $.chromium_file),
+      choice(
+        seq(token.immediate('('), field('line', $.chromium_line), token.immediate(')')),
+        seq($._chromium_colon, field('line', $.chromium_line)),
+      ),
+      token.immediate(']'),
+    ),
+    _chromium_colon: _ => token.immediate(':'),
+    chromium_prefix: _ => token.immediate(/[a-z]+/),
+    chromium_id: _ => token.immediate(/[0-9]+/),
+    chromium_timestamp: _ => token.immediate(/[0-9]{4}\/[0-9]{6}\.[0-9]{3}([0-9]{3})?/),
+    chromium_tick_count: _ => token.immediate(/[0-9]+/),
+    chromium_file: _ => token.immediate(/(?:[A-Za-z]:[\\/])?[^:\[\]()\x00-\x20]+/),
+    chromium_line: _ => token.immediate(/[0-9]+/),
 
     // Log level detection.
     log_level: $ => choice(
