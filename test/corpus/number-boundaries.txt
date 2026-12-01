@@ -1,0 +1,48 @@
+================================================================================
+Short hexadecimal lookalikes are words
+================================================================================
+A/F A-F A,F a.f A:F f.B
+That's the diff.But
+man-db:amd64
+--------------------------------------------------------------------------------
+
+(log_file
+  (word)
+  (word)
+  (word)
+  (word)
+  (word)
+  (word)
+  (word)
+  (word)
+  (word)
+  (word)
+  (word)
+  (word)
+  (word)
+  (word)
+  (word)
+  (word))
+
+================================================================================
+Decimal versions, addresses and hashes retain their numeric nodes
+================================================================================
+1.0.0 2/3 100_000 0xFFA
+A::F ::ffff:192.0.2.128/128 1:2:3:4:5:6:192.0.2.128
+43:A4:19:A5:AF:C0 43-A4-19-A5-AF-C0
+aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+--------------------------------------------------------------------------------
+
+(log_file
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number))

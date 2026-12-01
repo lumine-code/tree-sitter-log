@@ -819,7 +819,7 @@
         "value": 1,
         "content": {
           "type": "PATTERN",
-          "value": "[^\"\\n\\\\]+"
+          "value": "[^\"\\r\\n\\\\]+"
         }
       }
     },
@@ -906,7 +906,7 @@
         "value": 1,
         "content": {
           "type": "PATTERN",
-          "value": "[^'\\n\\\\]+"
+          "value": "[^'\\r\\n\\\\]+"
         }
       }
     },
@@ -914,119 +914,48 @@
       "type": "CHOICE",
       "members": [
         {
+          "type": "SYMBOL",
+          "name": "_hex_address"
+        },
+        {
           "type": "TOKEN",
           "content": {
-            "type": "SEQ",
+            "type": "CHOICE",
             "members": [
               {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-9a-fA-F]"
-                  },
-                  {
-                    "type": "REPEAT",
-                    "content": {
-                      "type": "SEQ",
-                      "members": [
-                        {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "STRING",
-                              "value": "_"
-                            },
-                            {
-                              "type": "BLANK"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "PATTERN",
-                          "value": "[0-9a-fA-F]"
-                        }
-                      ]
-                    }
-                  }
-                ]
+                "type": "PATTERN",
+                "value": "[0-9]+(?:_[0-9]+)*(?:\\.[0-9]+)*"
               },
               {
-                "type": "REPEAT1",
-                "content": {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "PATTERN",
-                      "value": "[-\\./:_](:)?"
-                    },
-                    {
-                      "type": "SEQ",
-                      "members": [
-                        {
-                          "type": "PATTERN",
-                          "value": "[0-9a-fA-F]"
-                        },
-                        {
-                          "type": "REPEAT",
-                          "content": {
-                            "type": "SEQ",
-                            "members": [
-                              {
-                                "type": "CHOICE",
-                                "members": [
-                                  {
-                                    "type": "STRING",
-                                    "value": "_"
-                                  },
-                                  {
-                                    "type": "BLANK"
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "PATTERN",
-                                "value": "[0-9a-fA-F]"
-                              }
-                            ]
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                }
+                "type": "PATTERN",
+                "value": "[0-9]+\\/[0-9]+"
+              },
+              {
+                "type": "PATTERN",
+                "value": "(?:[0-9]{1,3}\\.){3}[0-9]{1,3}(?::[0-9]+|\\/[0-9]+)?"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[0-9a-fA-F]{40}"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[0-9a-fA-F]{32}"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[0-9a-fA-F]{10}"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[0-9a-fA-F]{7}"
+              },
+              {
+                "type": "PATTERN",
+                "value": "0x[a-fA-F0-9]+"
               }
             ]
           }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "PATTERN",
-              "value": "\\d+"
-            },
-            {
-              "type": "PATTERN",
-              "value": "[0-9a-fA-F]{40}"
-            },
-            {
-              "type": "PATTERN",
-              "value": "[0-9a-fA-F]{32}"
-            },
-            {
-              "type": "PATTERN",
-              "value": "[0-9a-fA-F]{10}"
-            },
-            {
-              "type": "PATTERN",
-              "value": "[0-9a-fA-F]{7}"
-            },
-            {
-              "type": "PATTERN",
-              "value": "0x[a-fA-F0-9]+"
-            }
-          ]
         }
       ]
     },
@@ -1100,6 +1029,10 @@
     {
       "type": "SYMBOL",
       "name": "_chromium_open"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_hex_address"
     }
   ],
   "inline": [],

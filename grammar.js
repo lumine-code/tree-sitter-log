@@ -11,8 +11,6 @@
 // @ts-check
 
 const
-  hexDigit = /[0-9a-fA-F]/,
-  hexDigits = seq(hexDigit, repeat(seq(optional('_'), hexDigit))),
   // example: 2022-12-25
   rfc3339_date = /([0-9]+)-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])/,
   // example: 25/12/2022
@@ -26,7 +24,7 @@ module.exports = grammar({
   name: 'log',
   // word: $ => $.word,
 
-  externals: $ => [$._chromium_open],
+  externals: $ => [$._chromium_open, $._hex_address],
 
   rules: {
     log_file: $ => repeat(
@@ -124,7 +122,7 @@ module.exports = grammar({
       )),
       token.immediate('"'),
     ),
-    _interpreted_double_string_basic_content: _ => token.immediate(prec(1, /[^"\n\\]+/)),
+    _interpreted_double_string_basic_content: _ => token.immediate(prec(1, /[^"\r\n\\]+/)),
     _escape_sequence: _ => token.immediate(seq(
       '\\',
       choice(
@@ -144,18 +142,20 @@ module.exports = grammar({
       )),
       token.immediate('\''),
     ),
-    _interpreted_single_string_basic_content: _ => token.immediate(prec(1, /[^'\n\\]+/)),
+    _interpreted_single_string_basic_content: _ => token.immediate(prec(1, /[^'\r\n\\]+/)),
 
-    // Number, ipv6, git hash..
+    // Keep address and hash captures under the existing numeric scope.
     number: $ => choice(
-      token(sep1(hexDigits, /[-\./:_](:)?/)),
-      choice(
-        /\d+/,
+      $._hex_address,
+      token(choice(
+        /[0-9]+(?:_[0-9]+)*(?:\.[0-9]+)*/,
+        /[0-9]+\/[0-9]+/,
+        /(?:[0-9]{1,3}\.){3}[0-9]{1,3}(?::[0-9]+|\/[0-9]+)?/,
         /[0-9a-fA-F]{40}/,
         /[0-9a-fA-F]{32}/,
         /[0-9a-fA-F]{10}/,
         /[0-9a-fA-F]{7}/,
-        /0x[a-fA-F0-9]+/),
+        /0x[a-fA-F0-9]+/)),
     ),
 
     _word_separator: $ => choice(
@@ -178,17 +178,3 @@ module.exports = grammar({
   },
 
 });
-
-/**
- * Creates a rule to match one or more occurrences of `rule` separated by `sep`
- *
- * @param {RuleOrLiteral} rule
- *
- * @param {RuleOrLiteral} separator
- *
- * @return {SeqRule}
- *
- */
-function sep1(rule, separator) {
-  return seq(rule, repeat1(seq(separator, rule)));
-}
