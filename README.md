@@ -8,6 +8,7 @@ Fork of [Tudyx/tree-sitter-log](https://github.com/Tudyx/tree-sitter-log).
 
 - Recognizes log levels, timestamps, numbers, and quoted strings.
 - Parses timestamped Chromium records, including optional prefixes, process and thread IDs, and tick counts.
+- Provides a separate SOFiSTiK output grammar for signed table values, units and footnotes.
 
 ## Building
 

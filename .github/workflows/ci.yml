@@ -41,7 +41,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run generate
-      - run: git diff --exit-code -- src
+      - run: git diff --exit-code -- src sofistik-output/src
       - run: npm test
       - run: npm run build:wasm
       - run: npm pack --dry-run

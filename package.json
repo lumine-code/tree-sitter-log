@@ -22,6 +22,8 @@
   "files": [
     "bindings/node",
     "grammar.js",
+    "sofistik-output/grammar.js",
+    "sofistik-output/src",
     "queries",
     "src",
     "binding.gyp",
@@ -39,10 +41,10 @@
     "tree-sitter": "0.25.1"
   },
   "scripts": {
-    "generate": "tree-sitter generate --abi 14",
+    "generate": "tree-sitter generate --abi 14 && cd sofistik-output && tree-sitter generate --abi 14",
     "build": "npm run generate && node-gyp rebuild",
-    "build:wasm": "tree-sitter build --wasm",
-    "test": "node --test bindings/node/binding_test.js && tree-sitter test",
+    "build:wasm": "tree-sitter build --wasm && tree-sitter build --wasm -o tree-sitter-sofistik-output.wasm sofistik-output",
+    "test": "node --test bindings/node/binding_test.js && tree-sitter test && cd sofistik-output && tree-sitter test",
     "parse": "tree-sitter parse",
     "install": "node-gyp-build"
   },

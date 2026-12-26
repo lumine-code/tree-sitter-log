@@ -3,4 +3,5 @@ target/
 /node_modules
 /Cargo.lock
 /tree-sitter-log.wasm
+/tree-sitter-sofistik-output.wasm
 /.cache/
