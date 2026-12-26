@@ -1520,18 +1520,40 @@
     "table_header": {
       "type": "TOKEN",
       "content": {
-        "type": "SEQ",
+        "type": "CHOICE",
         "members": [
           {
-            "type": "PATTERN",
-            "value": "(?:Grp[ \\t]+(?:Mat|active)|CS[ \\t]+Type|LC[ \\t]+active)"
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "(?:Grp[ \\t]+(?:Mat|active)|CS[ \\t]+Type|LC[ \\t]+active)"
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "(?:Grp|Mat|SNo)[ \\t]+Tot(?:Length|Area|Volume|Mass)"
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "(?:NODE|BEAM|QUAD)[ \\t]+Act[ \\t]+LC"
+                  }
+                ]
+              },
+              {
+                "type": "REPEAT1",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[ \\t]+[A-Za-zΑ-ωϕ][A-Za-z0-9_Α-ωϕ.-]*"
+                }
+              }
+            ]
           },
           {
-            "type": "REPEAT1",
-            "content": {
-              "type": "PATTERN",
-              "value": "[ \\t]+[A-Za-zΑ-ωϕ][A-Za-z0-9_Α-ωϕ-]*"
-            }
+            "type": "PATTERN",
+            "value": "percentage[ \\t]+elements[ \\t]+\\*loadcases[ \\t]+total[ \\t]+iterations"
           }
         ]
       }

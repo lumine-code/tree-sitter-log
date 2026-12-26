@@ -1,4 +1,24 @@
 ================================================================================
+Result headings stop at data and unit columns
+================================================================================
+NODE     Act      LC Designation     factor   UX
+Grp  TotLength   Max.Length    TotVolume  TotMass      Surface Designation
+SNo TotLength TotArea TotVolume TotMass As-Flex. As-Shear Designation
+Mat TotArea TotVolume TotMass [m²] 32
+percentage  elements  *loadcases       total   iterations
+NODE 15 0.1 0.2
+--------------------------------------------------------------------------------
+
+(log_file
+  (line_group
+    (line (table_header))
+    (line (table_header))
+    (line (table_header))
+    (line (table_header) (unit) (number))
+    (line (table_header))
+    (line (word) (number) (number) (number))))
+
+================================================================================
 Labels, attached units and log levels
 ================================================================================
 h-0 t-eff ϕ-eff ε-cs

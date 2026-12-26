@@ -60,9 +60,17 @@ module.exports = grammar(log, {
     page: $ => prec.right(seq($.page_label, optional($.page_number))),
     page_label: () => /(?:Page|Seite)[ \t]*:/,
     page_number: () => token(prec(1, /[0-9]+/)),
-    table_header: () => token(seq(
-      /(?:Grp[ \t]+(?:Mat|active)|CS[ \t]+Type|LC[ \t]+active)/,
-      repeat1(/[ \t]+[A-Za-zΑ-ωϕ][A-Za-z0-9_Α-ωϕ-]*/),
+    // Match column labels only. The first unit or numeric cell ends the header.
+    table_header: () => token(choice(
+      seq(
+        choice(
+          /(?:Grp[ \t]+(?:Mat|active)|CS[ \t]+Type|LC[ \t]+active)/,
+          /(?:Grp|Mat|SNo)[ \t]+Tot(?:Length|Area|Volume|Mass)/,
+          /(?:NODE|BEAM|QUAD)[ \t]+Act[ \t]+LC/,
+        ),
+        repeat1(/[ \t]+[A-Za-zΑ-ωϕ][A-Za-z0-9_Α-ωϕ.-]*/),
+      ),
+      /percentage[ \t]+elements[ \t]+\*loadcases[ \t]+total[ \t]+iterations/,
     )),
     warn: ($, original) => choice(original, diagnostic(/(?:warning|Warning|WARNING|Warnung|WARNUNG)/)),
     error: ($, original) => choice(original, diagnostic(/(?:error|Error|ERROR|Fehler|FEHLER)/)),
