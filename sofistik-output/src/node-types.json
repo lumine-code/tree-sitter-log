@@ -68,11 +68,35 @@
           "named": true
         },
         {
+          "type": "page_label",
+          "named": true
+        },
+        {
+          "type": "program_banner",
+          "named": true
+        },
+        {
+          "type": "program_marker",
+          "named": true
+        },
+        {
+          "type": "report_file",
+          "named": true
+        },
+        {
           "type": "string_literal",
           "named": true
         },
         {
+          "type": "table_header",
+          "named": true
+        },
+        {
           "type": "unit",
+          "named": true
+        },
+        {
+          "type": "version",
           "named": true
         },
         {
@@ -436,12 +460,36 @@
     "named": true
   },
   {
+    "type": "page_label",
+    "named": true
+  },
+  {
+    "type": "program_banner",
+    "named": true
+  },
+  {
+    "type": "program_marker",
+    "named": true
+  },
+  {
+    "type": "report_file",
+    "named": true
+  },
+  {
+    "type": "table_header",
+    "named": true
+  },
+  {
     "type": "trace:",
     "named": false
   },
   {
     "type": "true",
     "named": false
+  },
+  {
+    "type": "version",
+    "named": true
   },
   {
     "type": "warning:",
