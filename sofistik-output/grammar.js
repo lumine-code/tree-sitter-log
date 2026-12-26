@@ -9,17 +9,32 @@ const join = choice('/', '*', '·', '.', ' ');
 const product = seq(join, choice(symbol, seq('(', symbol, repeat(seq(join, symbol)), ')')));
 const diagnostic = kind => token(seq(/\+{3,}[ \t]+/, kind));
 
+// Fill each group before starting the next. A flat repeat makes Tree-sitter
+// revisit every field of a large table after changing one cell.
+const group = value => prec.right(seq(value, ...Array.from({ length: 7 }, () => optional(value))));
+
 module.exports = grammar(log, {
   name: 'sofistik_output',
   externals: () => [],
+  extras: () => [/[^\S\r\n]+/],
 
   rules: {
-    log_file: $ => repeat(choice(
+    // Keep an edit in a long result table local to the changed row.
+    log_file: $ => repeat($.line_group),
+    line_group: $ => group($._rows),
+    _rows: $ => group($._row),
+    _row: $ => choice($._newline, prec.right(seq($.line, optional($._newline)))),
+    _newline: () => /\r\n?|\n/,
+    // Keep a field and the line break outside the repeated field groups.
+    // Both edges then stay reusable even on wide rows.
+    line: $ => prec.right(seq($._field, repeat($._fields))),
+    _fields: $ => group($._field),
+    _field: $ => choice(
       $.program_marker,
       $.program_banner,
       $.report_file,
       $.version,
-      $.page_label,
+      $.page,
       $.table_header,
       $.log_level,
       $.date,
@@ -30,7 +45,7 @@ module.exports = grammar(log, {
       $.constant,
       $._word_separator,
       $.word,
-    )),
+    ),
 
     // Keep these tokens line-local. The page number, date and first value
     // after a heading still use the ordinary numeric and date rules.
@@ -42,7 +57,9 @@ module.exports = grammar(log, {
     // A project prefix such as [d] is part of the filename on these lines.
     report_file: () => /(?:Output on file|Project data base)[ \t]+[^\r\n]+\.(?:plb|cdb|PLB|CDB)/,
     version: () => /[0-9]{4}-[0-9]+(?:\.[0-9]+)+/,
+    page: $ => prec.right(seq($.page_label, optional($.page_number))),
     page_label: () => /(?:Page|Seite)[ \t]*:/,
+    page_number: () => token(prec(1, /[0-9]+/)),
     table_header: () => token(seq(
       /(?:Grp[ \t]+(?:Mat|active)|CS[ \t]+Type|LC[ \t]+active)/,
       repeat1(/[ \t]+[A-Za-zΑ-ωϕ][A-Za-z0-9_Α-ωϕ-]*/),

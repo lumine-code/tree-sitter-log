@@ -39,9 +39,8 @@
     "fields": {}
   },
   {
-    "type": "log_file",
+    "type": "line",
     "named": true,
-    "root": true,
     "fields": {},
     "children": {
       "multiple": true,
@@ -68,7 +67,7 @@
           "named": true
         },
         {
-          "type": "page_label",
+          "type": "page",
           "named": true
         },
         {
@@ -107,6 +106,37 @@
     }
   },
   {
+    "type": "line_group",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "line",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "log_file",
+    "named": true,
+    "root": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "line_group",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "log_level",
     "named": true,
     "fields": {},
@@ -132,6 +162,25 @@
         },
         {
           "type": "warn",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "page",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "page_label",
+          "named": true
+        },
+        {
+          "type": "page_number",
           "named": true
         }
       ]
@@ -461,6 +510,10 @@
   },
   {
     "type": "page_label",
+    "named": true
+  },
+  {
+    "type": "page_number",
     "named": true
   },
   {

@@ -7,10 +7,35 @@ DEBUG [dbg] [warn] ERROR
 --------------------------------------------------------------------------------
 
 (log_file
-  (word) (word) (word) (word)
-  (unit) (unit) (word) (unit) (word) (unit) (word) (unit)
-  (unit) (unit) (unit) (unit) (unit)
-  (log_level (debug)) (log_level (debug)) (log_level (warn)) (log_level (error)))
+  (line_group
+    (line
+      (word)
+      (word)
+      (word)
+      (word))
+    (line
+      (unit)
+      (unit)
+      (word)
+      (unit)
+      (word)
+      (unit)
+      (word)
+      (unit)
+      (unit)
+      (unit)
+      (unit)
+      (unit)
+      (unit))
+    (line
+      (log_level
+        (debug))
+      (log_level
+        (debug))
+      (log_level
+        (warn))
+      (log_level
+        (error)))))
 
 ================================================================================
 Signed results, missing fields, scale and footnote references
@@ -21,9 +46,25 @@ Signed results, missing fields, scale and footnote references
 --------------------------------------------------------------------------------
 
 (log_file
-  (number) (number) (number)
-  (number) (number) (number) (number) (number) (number) (number) (number)
-  (number) (number) (number) (footnote))
+  (line_group
+    (line
+      (number)
+      (number)
+      (number))
+    (line
+      (number)
+      (number)
+      (number)
+      (number)
+      (number)
+      (number)
+      (number)
+      (number))
+    (line
+      (number)
+      (number)
+      (number)
+      (footnote))))
 
 ================================================================================
 Report dates and bracketed paths
@@ -33,8 +74,21 @@ C:\test\[d] "[mm]" [123] [open
 --------------------------------------------------------------------------------
 
 (log_file
-  (date (year_month_day)) (date (year_month_day)) (date (year_month_day)) (date (time))
-  (word) (string_literal) (number) (word))
+  (line_group
+    (line
+      (date
+        (year_month_day))
+      (date
+        (year_month_day))
+      (date
+        (year_month_day))
+      (date
+        (time)))
+    (line
+      (word)
+      (string_literal)
+      (number)
+      (word))))
 
 ================================================================================
 Report headings, diagnostics and grouped units
@@ -51,12 +105,41 @@ Project data base [c] model.cdb     -  77. access
 --------------------------------------------------------------------------------
 
 (log_file
-  (program_banner) (date (year_month_day)) (page_label) (number)
-  (table_header)
-  (unit) (unit) (unit) (number) (number)
-  (program_marker) (word)
-  (report_file)
-  (report_file) (number) (word)
-  (log_level (warn)) (word) (number)
-  (log_level (error)) (word) (number)
-  (program_marker) (word))
+  (line_group
+    (line
+      (program_banner)
+      (date
+        (year_month_day))
+      (page
+        (page_label)
+        (page_number)))
+    (line
+      (table_header))
+    (line
+      (unit)
+      (unit)
+      (unit)
+      (number)
+      (number))
+    (line
+      (program_marker)
+      (word))
+    (line
+      (report_file))
+    (line
+      (report_file)
+      (number)
+      (word))
+    (line
+      (log_level
+        (warn))
+      (word)
+      (number))
+    (line
+      (log_level
+        (error))
+      (word)
+      (number))
+    (line
+      (program_marker)
+      (word))))
