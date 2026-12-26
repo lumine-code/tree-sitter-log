@@ -13,9 +13,17 @@ const diagnostic = kind => token(seq(/\+{3,}[ \t]+/, kind));
 // revisit every field of a large table after changing one cell.
 const group = value => prec.right(seq(value, ...Array.from({ length: 7 }, () => optional(value))));
 
+// Keep ordinary rows flat. Only fields beyond the first two groups need
+// repeat nodes, which also bound the cost of editing unusually wide rows.
+function lineFields($, remaining = 16) {
+  if (remaining === 1) return seq($._field, repeat($._fields));
+  return seq($._field, optional(lineFields($, remaining - 1)));
+}
+
 module.exports = grammar(log, {
   name: 'sofistik_output',
   externals: () => [],
+  inline: $ => [$._word_separator],
   extras: () => [/[^\S\r\n]+/],
 
   rules: {
@@ -25,9 +33,7 @@ module.exports = grammar(log, {
     _rows: $ => group($._row),
     _row: $ => choice($._newline, prec.right(seq($.line, optional($._newline)))),
     _newline: () => /\r\n?|\n/,
-    // Keep a field and the line break outside the repeated field groups.
-    // Both edges then stay reusable even on wide rows.
-    line: $ => prec.right(seq($._field, repeat($._fields))),
+    line: $ => prec.right(lineFields($)),
     _fields: $ => group($._field),
     _field: $ => choice(
       $.program_marker,
